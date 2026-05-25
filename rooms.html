@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Odalar &amp; Suitler | Elixir Maris Butik Otel</title>
+<meta name="description" content="Elixir Maris'te özenle tasarlanmış odalar ve suitlerimizi keşfedin. Deluxe Bahçe Odası'ndan Deniz Manzaralı Suit'e, her alan sessiz Akdeniz lüksü için yaratılmıştır."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<style>
+:root { --gold: #b8860b; --gold-light: #d4a843; --navy: #101c2e; --cream: #fcf9f4; }
+* { box-sizing: border-box; }
+.reveal { opacity:0; transform:translateY(40px); transition:all 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal.active { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:all 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-left.active { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(40px); transition:all 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-right.active { opacity:1; transform:translateX(0); }
+.delay-100 { transition-delay:0.1s !important; }
+.delay-200 { transition-delay:0.2s !important; }
+.delay-300 { transition-delay:0.3s !important; }
+.nav-link { position:relative; }
+.nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.3s; }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+.card-img-wrap { overflow:hidden; }
+.card-img-wrap img { transition:transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+.card-img-wrap:hover img { transform:scale(1.06); }
+.glass { background:rgba(255,255,255,0.88); backdrop-filter:blur(20px); border:1px solid rgba(184,134,11,0.15); }
+.shadow-ambient { box-shadow:0 8px 40px -8px rgba(16,28,46,0.1), 0 2px 8px -2px rgba(16,28,46,0.05); }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:var(--navy); color:#d4a843; border:1px solid rgba(212,168,67,0.4); font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; transition:all 0.3s; cursor:pointer; text-decoration:none; border-radius:2px; }
+.btn-primary:hover { background:#1a2f4a; }
+.gold-badge { display:inline-block; padding:4px 12px; background:rgba(184,134,11,0.08); border:1px solid rgba(184,134,11,0.25); color:var(--gold); font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; }
+.feature-pill { display:flex; align-items:center; gap:8px; padding:8px 16px; background:#f6f3ee; border:1px solid rgba(197,198,205,0.4); border-radius:2px; }
+#mobile-menu { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+#mobile-menu.open { max-height:400px; }
+.whatsapp-float { position:fixed; bottom:32px; right:32px; z-index:100; width:56px; height:56px; background:var(--navy); border:1px solid rgba(212,168,67,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#d4a843; box-shadow:0 8px 32px rgba(16,28,46,0.3); transition:transform 0.3s, box-shadow 0.3s; text-decoration:none; }
+.whatsapp-float:hover { transform:scale(1.08); }
+img { background-color:#e5e2dd; }
+.room-article { border-bottom:1px solid rgba(197,198,205,0.4); padding-bottom:80px; margin-bottom:80px; }
+.room-article:last-child { border-bottom:none; margin-bottom:0; }
+@media(max-width:768px){
+  .room-grid { grid-template-columns:1fr !important; }
+  .hero-pad { padding:0 20px !important; }
+  .section-pad { padding:80px 20px !important; }
+  nav > div { padding:0 20px !important; }
+}
+</style>
+</head>
+<body style="background:#fcf9f4;color:#1c1c19;font-family:'Inter',sans-serif;overflow-x:hidden;">
+
+<!-- NAV -->
+<nav id="navbar" style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(252,249,244,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,134,11,0.12);transition:all 0.3s;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:72px;">
+    <a href="index.html" style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;font-style:italic;color:#101c2e;text-decoration:none;flex-shrink:0;">ELIXIR MARIS</a>
+    <div class="hidden md:flex" style="align-items:center;gap:32px;">
+      <a href="index.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">Ana Sayfa</a>
+      <a href="rooms.html" class="nav-link active" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;text-decoration:none;">Odalar</a>
+      <a href="gallery.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">Galeri</a>
+      <a href="amenities.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">Olanaklar</a>
+      <a href="contact.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">İletişim</a>
+    </div>
+    <a href="contact.html" class="btn-primary hidden md:flex">
+      <span class="material-symbols-outlined" style="font-size:16px;">chat</span>Rezervasyon
+    </a>
+    <button id="mobile-toggle" class="md:hidden" style="background:none;border:none;cursor:pointer;color:#101c2e;padding:8px;">
+      <span class="material-symbols-outlined" style="font-size:28px;">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" style="background:#fcf9f4;border-top:1px solid rgba(184,134,11,0.1);padding:0 20px;">
+    <div style="padding:16px 0;display:flex;flex-direction:column;gap:4px;">
+      <a href="index.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Ana Sayfa</a>
+      <a href="rooms.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Odalar</a>
+      <a href="gallery.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Galeri</a>
+      <a href="amenities.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Olanaklar</a>
+      <a href="contact.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">İletişim</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header style="position:relative;width:100%;height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:72px;">
+  <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600&q=85&auto=format&fit=crop" alt="Elixir Maris Odalar ve Suitler" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" loading="eager"/>
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,22,40,0.5) 0%,rgba(10,22,40,0.7) 100%);"></div>
+  <div class="reveal" style="position:relative;z-index:10;text-align:center;padding:0 20px;">
+    <span class="gold-badge" style="background:rgba(212,168,67,0.2);border-color:rgba(212,168,67,0.4);color:#d4a843;margin-bottom:20px;display:inline-block;">Konaklama</span>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:600;color:#ffffff;margin:0 0 20px;letter-spacing:-0.02em;">Odalar &amp; Suitler</h1>
+    <p style="font-size:18px;font-weight:300;color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto;line-height:1.7;">
+      Akdeniz kıyısının doğal güzelliğiyle uyum içinde tasarlanmış, eşsiz huzur sunan özel alanlarımızı keşfedin.
+    </p>
+  </div>
+</header>
+
+<!-- ODALAR LİSTESİ -->
+<main style="max-width:1280px;margin:0 auto;padding:100px 64px;" class="section-pad">
+
+  <!-- Oda 1 -->
+  <article class="room-article">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;" class="room-grid">
+      <div class="reveal-left">
+        <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(197,198,205,0.3);">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=85&auto=format&fit=crop" alt="Deluxe Bahçe Odası" style="width:100%;height:100%;object-fit:cover;"/>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;">
+          <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;flex:1;aspect-ratio:16/9;">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80&auto=format&fit=crop" alt="Bahçe Odası Detay" style="width:100%;height:100%;object-fit:cover;"/>
+          </div>
+          <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;flex:1;aspect-ratio:16/9;">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&q=80&auto=format&fit=crop" alt="Bahçe Odası Banyo" style="width:100%;height:100%;object-fit:cover;"/>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span class="gold-badge" style="background:rgba(184,134,11,0.1);color:#b8860b;">Müsait</span>
+          <div style="text-align:right;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#75777d;display:block;">Gecelik</span>
+            <span style="font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#b8860b;">€350</span>
+          </div>
+        </div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:500;color:#101c2e;margin:0 0 16px;line-height:1.2;">Deluxe Bahçe Odası</h2>
+        <p style="font-size:16px;color:#45474c;line-height:1.8;margin:0 0 32px;">
+          Yerel bitki örtüsünün ortasında huzurlu bir kaçamak. Odamız, doğal zemin kaplamaları, el yapımı mobilyalar ve yumuşak doğal ışıkla Akdeniz'in sakin enerjisini içeri taşır. Sabah kahvaltınızı özel balkonunuzda, kuş sesleri eşliğinde alın.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">straighten</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">35 m²</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">group</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">2 Misafir</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">king_bed</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">1 King Yatak</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">ac_unit</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Klima</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">wifi</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Hızlı WiFi</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">balcony</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Özel Balkon</span></div>
+        </div>
+        <a href="contact.html" class="btn-primary">
+          WhatsApp ile Rezervasyon
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Oda 2 -->
+  <article class="room-article">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;" class="room-grid">
+      <div class="reveal-right" style="order:2;">
+        <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(197,198,205,0.3);">
+          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=85&auto=format&fit=crop" alt="Deniz Manzaralı Suit" style="width:100%;height:100%;object-fit:cover;"/>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;">
+          <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;flex:1;aspect-ratio:16/9;">
+            <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=400&q=80&auto=format&fit=crop" alt="Suit Detay" style="width:100%;height:100%;object-fit:cover;"/>
+          </div>
+          <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;flex:1;aspect-ratio:16/9;">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=400&q=80&auto=format&fit=crop" alt="Suit Banyo" style="width:100%;height:100%;object-fit:cover;"/>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-left" style="order:1;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span class="gold-badge" style="background:rgba(16,28,46,0.1);border-color:rgba(16,28,46,0.2);color:#101c2e;">Suit</span>
+          <div style="text-align:right;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#75777d;display:block;">Gecelik</span>
+            <span style="font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#b8860b;">€550</span>
+          </div>
+        </div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:500;color:#101c2e;margin:0 0 16px;line-height:1.2;">Deniz Manzaralı Suit</h2>
+        <p style="font-size:16px;color:#45474c;line-height:1.8;margin:0 0 32px;">
+          Panoramik azure vistalar ve üst düzey konfor. Zemin kattan tavana kadar uzanan camlardan Ege'nin sonsuz mavisine bakın. Geniş salon, özel teras ve premium banyo donanımıyla tam anlamıyla bir suite deneyimi yaşayın.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">straighten</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">55 m²</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">group</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">2 Misafir</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">king_bed</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">1 King Yatak</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">waves</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Deniz Manzarası</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">deck</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Özel Teras</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">local_bar</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Mini Bar</span></div>
+        </div>
+        <a href="contact.html" class="btn-primary">
+          WhatsApp ile Rezervasyon
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Oda 3 - Penthouse -->
+  <article style="padding-bottom:0;margin-bottom:0;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;" class="room-grid">
+      <div class="reveal-left">
+        <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(197,198,205,0.3);">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=85&auto=format&fit=crop" alt="Elixir Penthouse" style="width:100%;height:100%;object-fit:cover;"/>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;">
+          <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;flex:1;aspect-ratio:16/9;">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80&auto=format&fit=crop" alt="Penthouse Terrace" style="width:100%;height:100%;object-fit:cover;"/>
+          </div>
+          <div class="card-img-wrap" style="border-radius:4px;overflow:hidden;flex:1;aspect-ratio:16/9;">
+            <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&q=80&auto=format&fit=crop" alt="Penthouse Pool" style="width:100%;height:100%;object-fit:cover;"/>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span class="gold-badge">Penthouse</span>
+          <div style="text-align:right;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#75777d;display:block;">Gecelik</span>
+            <span style="font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#b8860b;">€850</span>
+          </div>
+        </div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:500;color:#101c2e;margin:0 0 16px;line-height:1.2;">Elixir Penthouse</h2>
+        <p style="font-size:16px;color:#45474c;line-height:1.8;margin:0 0 32px;">
+          Sığınağımızın zirvesi. 360 derece panoramik Akdeniz manzarası, özel çatı terası, jakuzi ve kişisel butler hizmeti dahil eşsiz bir deneyim. Her detay, seçkin misafirlerimiz için özenle tasarlanmıştır.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">straighten</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">120 m²</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">group</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">4 Misafir</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">king_bed</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">2 King Yatak</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">hot_tub</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Özel Jakuzi</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">roofing</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Çatı Terası</span></div>
+          <div class="feature-pill"><span class="material-symbols-outlined" style="font-size:18px;color:#b8860b;">room_service</span><span style="font-size:13px;font-weight:600;color:#1c1c19;">Butler Hizmeti</span></div>
+        </div>
+        <a href="contact.html" class="btn-primary">
+          WhatsApp ile Rezervasyon
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="background:#101c2e;padding:80px 64px 40px;margin-top:120px;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;">
+      <div>
+        <a href="index.html" style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;font-style:italic;color:#d4a843;text-decoration:none;display:block;margin-bottom:16px;">ELIXIR MARIS</a>
+        <p style="font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7;max-width:280px;margin:0;">Akdeniz kıyısında sessiz bir lüks sığınağı.</p>
+      </div>
+      <div>
+        <h4 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#d4a843;margin:0 0 20px;">Sayfalar</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="index.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Ana Sayfa</a>
+          <a href="rooms.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Odalar</a>
+          <a href="gallery.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Galeri</a>
+          <a href="amenities.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Olanaklar</a>
+          <a href="contact.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">İletişim</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#d4a843;margin:0 0 20px;">İletişim</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:14px;color:rgba(255,255,255,0.55);">+30 210 123 4567</span>
+          <span style="font-size:14px;color:rgba(255,255,255,0.55);">reservations@elixirmaris.com</span>
+          <span style="font-size:14px;color:rgba(255,255,255,0.55);">Santorini, Yunanistan</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(212,168,67,0.15);padding-top:28px;">
+      <p style="font-size:13px;color:rgba(255,255,255,0.3);margin:0;text-align:center;">© 2024 Elixir Maris Butik Otel. Tüm hakları saklıdır.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="contact.html" class="whatsapp-float" title="WhatsApp ile Rezervasyon">
+  <span class="material-symbols-outlined" style="font-size:24px;">chat</span>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) toggle.addEventListener('click', () => menu.classList.toggle('open'));
+});
+</script>
+</body>
+</html>

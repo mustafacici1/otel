@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Olanaklar &amp; Konum | Elixir Maris Butik Otel</title>
+<meta name="description" content="Elixir Maris olanakları - sonsuzluk havuzu, talasso spa, çatı katı lounge - ve Akdeniz kıyısındaki mükemmel konumumuz."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<style>
+:root { --gold: #b8860b; --gold-light: #d4a843; --navy: #101c2e; --cream: #fcf9f4; }
+* { box-sizing: border-box; }
+.reveal { opacity:0; transform:translateY(40px); transition:all 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal.active { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:all 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-left.active { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(40px); transition:all 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-right.active { opacity:1; transform:translateX(0); }
+.delay-100 { transition-delay:0.1s !important; }
+.delay-200 { transition-delay:0.2s !important; }
+.delay-300 { transition-delay:0.3s !important; }
+.nav-link { position:relative; }
+.nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.3s; }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+#mobile-menu { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+#mobile-menu.open { max-height:400px; }
+.whatsapp-float { position:fixed; bottom:32px; right:32px; z-index:100; width:56px; height:56px; background:var(--navy); border:1px solid rgba(212,168,67,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#d4a843; box-shadow:0 8px 32px rgba(16,28,46,0.3); transition:transform 0.3s; text-decoration:none; }
+.whatsapp-float:hover { transform:scale(1.08); }
+img { background-color:#e5e2dd; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:var(--navy); color:#d4a843; border:1px solid rgba(212,168,67,0.4); font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; transition:all 0.3s; cursor:pointer; text-decoration:none; border-radius:2px; font-family:'Inter',sans-serif; }
+.btn-primary:hover { background:#1a2f4a; }
+.gold-badge { display:inline-block; padding:4px 12px; background:rgba(184,134,11,0.08); border:1px solid rgba(184,134,11,0.25); color:var(--gold); font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; }
+.glass { background:rgba(255,255,255,0.88); backdrop-filter:blur(20px); border:1px solid rgba(184,134,11,0.15); }
+.shadow-ambient { box-shadow:0 8px 40px -8px rgba(16,28,46,0.1), 0 2px 8px rgba(16,28,46,0.04); }
+.card-img-wrap { overflow:hidden; }
+.card-img-wrap img { transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+.card-img-wrap:hover img { transform:scale(1.05); }
+.amenity-card { position:relative; overflow:hidden; border-radius:4px; height:400px; }
+.amenity-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+.amenity-card:hover img { transform:scale(1.06); }
+.amenity-card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(16,28,46,0.85) 0%, rgba(16,28,46,0.2) 50%, transparent 100%); }
+.amenity-card-content { position:absolute; inset:0; padding:32px; display:flex; flex-direction:column; justify-content:flex-end; }
+.info-card { display:flex; align-items:flex-start; gap:20px; padding:24px; background:#fcf9f4; border-radius:4px; border:1px solid rgba(197,198,205,0.3); }
+.info-card-icon { width:48px; height:48px; border-radius:50%; background:rgba(184,134,11,0.08); border:1px solid rgba(184,134,11,0.2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.distance-card { padding:20px; background:#f6f3ee; border-radius:4px; border-left:3px solid var(--gold); }
+
+@media(max-width:768px){
+  .section-pad { padding:80px 20px !important; }
+  nav > div { padding:0 20px !important; }
+  .amenities-grid { grid-template-columns:1fr !important; }
+  .location-grid { grid-template-columns:1fr !important; }
+}
+</style>
+</head>
+<body style="background:#fcf9f4;color:#1c1c19;font-family:'Inter',sans-serif;overflow-x:hidden;">
+
+<!-- NAV -->
+<nav id="navbar" style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(252,249,244,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,134,11,0.12);transition:all 0.3s;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:72px;">
+    <a href="index.html" style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;font-style:italic;color:#101c2e;text-decoration:none;flex-shrink:0;">ELIXIR MARIS</a>
+    <div class="hidden md:flex" style="align-items:center;gap:32px;">
+      <a href="index.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">Ana Sayfa</a>
+      <a href="rooms.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">Odalar</a>
+      <a href="gallery.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">Galeri</a>
+      <a href="amenities.html" class="nav-link active" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;text-decoration:none;">Olanaklar</a>
+      <a href="contact.html" class="nav-link" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">İletişim</a>
+    </div>
+    <a href="contact.html" class="btn-primary hidden md:flex">
+      <span class="material-symbols-outlined" style="font-size:16px;">chat</span>Rezervasyon
+    </a>
+    <button id="mobile-toggle" class="md:hidden" style="background:none;border:none;cursor:pointer;color:#101c2e;padding:8px;">
+      <span class="material-symbols-outlined" style="font-size:28px;">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" style="background:#fcf9f4;border-top:1px solid rgba(184,134,11,0.1);padding:0 20px;">
+    <div style="padding:16px 0;display:flex;flex-direction:column;gap:4px;">
+      <a href="index.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Ana Sayfa</a>
+      <a href="rooms.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Odalar</a>
+      <a href="gallery.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Galeri</a>
+      <a href="amenities.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;text-decoration:none;border-bottom:1px solid rgba(197,198,205,0.3);">Olanaklar</a>
+      <a href="contact.html" style="display:block;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#45474c;text-decoration:none;">İletişim</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BAŞLIK -->
+<section style="padding:160px 64px 80px;text-align:center;max-width:900px;margin:0 auto;" class="section-pad">
+  <div class="reveal">
+    <span class="gold-badge" style="margin-bottom:24px;display:inline-block;">Olanaklarımız</span>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,68px);font-weight:600;color:#101c2e;margin:0 0 20px;line-height:1.1;letter-spacing:-0.02em;">Özenle Seçilmiş<br/>Konforlar</h1>
+    <p style="font-size:18px;color:#45474c;line-height:1.7;max-width:620px;margin:0 auto;">
+      Akdeniz'in ritmini yaşarken modern lüksün tüm ayrıcalıklarını keşfedin. Her olanağımız dinlenme, yenilenme ve ilham için tasarlandı.
+    </p>
+  </div>
+</section>
+
+<!-- OLANAKLAR KARTLARI -->
+<section style="padding:0 64px 120px;max-width:1280px;margin:0 auto;" class="section-pad">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" class="amenities-grid">
+
+    <!-- Sonsuzluk Havuzu -->
+    <div class="amenity-card reveal shadow-ambient">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&auto=format&fit=crop" alt="Sonsuzluk Havuzu"/>
+      <div class="amenity-card-overlay"></div>
+      <div class="amenity-card-content">
+        <div class="glass" style="padding:24px;border-radius:4px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#b8860b;display:block;margin-bottom:12px;">pool</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#101c2e;margin:0 0 8px;">Sonsuzluk Havuzu</h3>
+          <p style="font-size:14px;color:#45474c;line-height:1.6;margin:0;">Ege'nin panoramik manzarasıyla bütünleşen, taze kokteyllerle ve lüks havlu hizmetiyle desteklenen havuz deneyimi.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Talasso Spa -->
+    <div class="amenity-card reveal delay-100 shadow-ambient">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=85&auto=format&fit=crop" alt="Talasso Spa"/>
+      <div class="amenity-card-overlay"></div>
+      <div class="amenity-card-content">
+        <div class="glass" style="padding:24px;border-radius:4px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#b8860b;display:block;margin-bottom:12px;">spa</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#101c2e;margin:0 0 8px;">Talasso Spa</h3>
+          <p style="font-size:14px;color:#45474c;line-height:1.6;margin:0;">Mineral açısından zengin deniz özleri ve organik botaniklerle yapılan gençleştirici tedaviler. Ruh ve beden için bir denge.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Çatı Katı Lounge -->
+    <div class="amenity-card reveal delay-200 shadow-ambient">
+      <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=800&q=85&auto=format&fit=crop" alt="Çatı Katı Lounge"/>
+      <div class="amenity-card-overlay"></div>
+      <div class="amenity-card-content">
+        <div class="glass" style="padding:24px;border-radius:4px;">
+          <span class="material-symbols-outlined" style="font-size:32px;color:#b8860b;display:block;margin-bottom:12px;">local_bar</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#101c2e;margin:0 0 8px;">Çatı Katı Lounge</h3>
+          <p style="font-size:14px;color:#45474c;line-height:1.6;margin:0;">Yıldızlı bir ufkun arka planında sunulan imza Akdeniz kokteylleri. Gün batımı saatlerinin vazgeçilmez adresi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- İkinci Satır Olanaklar -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px;" class="amenities-grid">
+    <div class="amenity-card reveal shadow-ambient" style="height:280px;">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85&auto=format&fit=crop" alt="Gourmet Restoran"/>
+      <div class="amenity-card-overlay"></div>
+      <div class="amenity-card-content" style="padding:24px;">
+        <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin:0 0 6px;">Gourmet Restoran</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.8);margin:0;line-height:1.5;">Taze Akdeniz malzemeleri ve şef dokunuşuyla hazırlanan eşsiz tatlar.</p>
+      </div>
+    </div>
+    <div class="amenity-card reveal delay-100 shadow-ambient" style="height:280px;">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=85&auto=format&fit=crop" alt="Özel Plaj"/>
+      <div class="amenity-card-overlay"></div>
+      <div class="amenity-card-content" style="padding:24px;">
+        <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin:0 0 6px;">Özel Plaj Erişimi</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.8);margin:0;line-height:1.5;">Sadece 2 dakika yürüyüş mesafesinde sakin ve özel plaj keyfini yaşayın.</p>
+      </div>
+    </div>
+    <div class="amenity-card reveal delay-200 shadow-ambient" style="height:280px;">
+      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=85&auto=format&fit=crop" alt="Concierge Hizmeti"/>
+      <div class="amenity-card-overlay"></div>
+      <div class="amenity-card-content" style="padding:24px;">
+        <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin:0 0 6px;">7/24 Concierge</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.8);margin:0;line-height:1.5;">WhatsApp üzerinden 7/24 kişisel concierge hizmeti. Her isteğiniz emrinizdedir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONUM -->
+<section id="konum" style="background:#f0ede9;padding:120px 64px;" class="section-pad">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start;" class="location-grid">
+      <!-- Sol: Bilgi -->
+      <div class="reveal-left">
+        <span class="gold-badge" style="margin-bottom:24px;display:inline-block;">Konum</span>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:500;color:#101c2e;margin:0 0 20px;line-height:1.2;">Mükemmel Bir Konumda</h2>
+        <p style="font-size:16px;color:#45474c;line-height:1.8;margin:0 0 48px;">
+          Sakin bir kıyı yalıyakasına yerleşmiş Elixir Maris, huzurlu bir inziva sunarken adanın canlı kültür kalbine effortlessly bağlı kalır.
+        </p>
+
+        <!-- İletişim Bilgileri -->
+        <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:48px;">
+          <div class="info-card">
+            <div class="info-card-icon"><span class="material-symbols-outlined" style="font-size:20px;color:#b8860b;">location_on</span></div>
+            <div>
+              <h4 style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;margin:0 0 6px;">Adres</h4>
+              <p style="font-size:14px;color:#45474c;line-height:1.6;margin:0;">Kıyı Manzarası Caddesi 12<br/>Santorini, 84700, Yunanistan</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon"><span class="material-symbols-outlined" style="font-size:20px;color:#b8860b;">call</span></div>
+            <div>
+              <h4 style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;margin:0 0 6px;">Telefon</h4>
+              <p style="font-size:14px;color:#45474c;margin:0;">+30 2286 000000</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon"><span class="material-symbols-outlined" style="font-size:20px;color:#b8860b;">mail</span></div>
+            <div>
+              <h4 style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8860b;margin:0 0 6px;">E-posta</h4>
+              <p style="font-size:14px;color:#45474c;margin:0;">concierge@elixirmaris.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yakın Mesafeler -->
+        <h4 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#101c2e;margin:0 0 20px;">Yakın Mekânlar</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="distance-card">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#b8860b;text-transform:uppercase;margin-bottom:4px;">2 Dk. Yürüme</div>
+            <div style="font-size:14px;font-weight:600;color:#101c2e;">Özel Plaj</div>
+          </div>
+          <div class="distance-card">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#b8860b;text-transform:uppercase;margin-bottom:4px;">10 Dk. Araç</div>
+            <div style="font-size:14px;font-weight:600;color:#101c2e;">Marina</div>
+          </div>
+          <div class="distance-card">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#b8860b;text-transform:uppercase;margin-bottom:4px;">15 Dk. Araç</div>
+            <div style="font-size:14px;font-weight:600;color:#101c2e;">Eski Şehir</div>
+          </div>
+          <div class="distance-card">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#b8860b;text-transform:uppercase;margin-bottom:4px;">25 Dk. Araç</div>
+            <div style="font-size:14px;font-weight:600;color:#101c2e;">Uluslararası Havalimanı</div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px;">
+          <a href="contact.html" class="btn-primary">
+            <span class="material-symbols-outlined" style="font-size:16px;">directions</span>
+            Yol Tarifi Al
+          </a>
+        </div>
+      </div>
+
+      <!-- Sağ: Harita Görseli -->
+      <div class="reveal-right">
+        <div class="card-img-wrap shadow-ambient" style="border-radius:8px;overflow:hidden;border:1px solid rgba(184,134,11,0.15);">
+          <img 
+            src="https://images.unsplash.com/photo-1524813686514-a57563d77965?w=900&q=85&auto=format&fit=crop"
+            alt="Elixir Maris Konum - Santorini, Yunanistan"
+            style="width:100%;height:500px;object-fit:cover;display:block;"
+          />
+        </div>
+        <!-- Koordinat badge -->
+        <div style="margin-top:16px;padding:16px 20px;background:#101c2e;border-radius:4px;display:flex;align-items:center;gap:12px;">
+          <span class="material-symbols-outlined" style="font-size:20px;color:#d4a843;">my_location</span>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:2px;">Koordinatlar</div>
+            <div style="font-size:14px;font-weight:600;color:#d4a843;font-family:'Playfair Display',serif;font-style:italic;">36.4634° K, 25.3758° D</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#101c2e;padding:80px 64px 40px;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;">
+      <div>
+        <a href="index.html" style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;font-style:italic;color:#d4a843;text-decoration:none;display:block;margin-bottom:16px;">ELIXIR MARIS</a>
+        <p style="font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7;max-width:280px;margin:0 0 8px;">Akdeniz kıyısında sessiz bir lüks sığınağı.</p>
+        <p style="font-size:14px;color:rgba(255,255,255,0.4);margin:0;">Santorini, Yunanistan 🇬🇷</p>
+      </div>
+      <div>
+        <h4 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#d4a843;margin:0 0 20px;">Sayfalar</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="index.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Ana Sayfa</a>
+          <a href="rooms.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Odalar</a>
+          <a href="gallery.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Galeri</a>
+          <a href="amenities.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">Olanaklar</a>
+          <a href="contact.html" style="font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;">İletişim</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#d4a843;margin:0 0 20px;">İletişim</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:14px;color:rgba(255,255,255,0.55);">+30 2286 000000</span>
+          <span style="font-size:14px;color:rgba(255,255,255,0.55);">concierge@elixirmaris.com</span>
+          <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:11px;">Rezervasyon</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(212,168,67,0.15);padding-top:28px;">
+      <p style="font-size:13px;color:rgba(255,255,255,0.3);margin:0;text-align:center;">© 2024 Elixir Maris Butik Otel. Tüm hakları saklıdır.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="contact.html" class="whatsapp-float" title="WhatsApp ile Rezervasyon">
+  <span class="material-symbols-outlined" style="font-size:24px;">chat</span>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) toggle.addEventListener('click', () => menu.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
